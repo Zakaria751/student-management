@@ -1,0 +1,12 @@
+<div class="container mt-4 mb-5">
+  <h1 class="mb-4">Student Management System</h1>
+
+  <app-student-form (studentAdded)="handleAddStudent($event)"></app-student-form>
+
+  <hr />
+
+  <app-student-list
+    [students]="students"
+    [onDelete]="handleDeleteStudent"
+  ></app-student-list>
+</div>

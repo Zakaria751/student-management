@@ -1,0 +1,29 @@
+<div
+  class="card mb-2"
+  [class.border-success]="student.status === 'Passed'"
+  [class.border-danger]="student.status === 'Failed'"
+>
+  <div class="card-body">
+    <h4 class="card-title">{{ student.name }}</h4>
+
+    <p
+      class="fw-bold"
+      [class.text-success]="student.status === 'Passed'"
+      [class.text-danger]="student.status === 'Failed'"
+    >
+      {{ student.status }} — {{ performanceLabel }}
+    </p>
+
+    <button type="button" class="btn btn-outline-secondary btn-sm me-2" (click)="toggleDetails()">
+      {{ showDetails ? 'Hide Details' : 'Show Details' }}
+    </button>
+    <button type="button" class="btn btn-danger btn-sm" (click)="delete()">Delete</button>
+
+    @if (showDetails) {
+      <div class="mt-2">
+        <p class="mb-1">Age: {{ student.age }}</p>
+        <p class="mb-0">Grade: {{ student.grade }}</p>
+      </div>
+    }
+  </div>
+</div>

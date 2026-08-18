@@ -1,0 +1,32 @@
+<div class="mb-3 d-flex gap-2 align-items-center flex-wrap">
+  <input
+    type="text"
+    class="form-control"
+    style="max-width: 250px"
+    placeholder="Search by name..."
+    [(ngModel)]="searchTerm"
+  />
+
+  <button type="button" class="btn btn-secondary btn-sm" (click)="toggleSort()">
+    Sort by Grade ({{ sortAscending ? 'Asc' : 'Desc' }})
+  </button>
+
+  <button type="button" class="btn btn-secondary btn-sm" (click)="toggleList()">
+    {{ showList ? 'Hide List' : 'Show List' }}
+  </button>
+</div>
+
+<p>
+  <span class="text-success">Passed: {{ passedCount }}</span> |
+  <span class="text-danger">Failed: {{ failedCount }}</span>
+</p>
+
+@if (showList) {
+  @if (filteredStudents.length === 0) {
+    <p>No Students Found</p>
+  } @else {
+    @for (student of filteredStudents; track student.id) {
+      <app-student-card [student]="student" (deleteClicked)="deleteStudent($event)"></app-student-card>
+    }
+  }
+}
